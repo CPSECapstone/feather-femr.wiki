@@ -14,32 +14,35 @@
 5. [Git](http://git-scm.com/)
 
 ### Installation and Configuration
-1. make sure java and sbt environment variables are set
+1. Make sure your Java and sbt environment variables are set.
 
-2. fork the repository to your GitHub account
+2. Fork the repository to your GitHub account.
 
-3. clone the repository
+3. Clone the repository.
     ```bash
     git clone https://github.com/yourusername/femr.git
     ```
-
-4. clean, compile, and test the project
-    ```bash
-    sbt clean compile test
-    ```
-
+### Setting up MySQL 
+1. After downloading MySQL, run the installer to install MySQL. 
+2. Proceed through the installer and make a note of the username and password you set. 
+3. It is recommended to install [MySQL Workbench](https://www.mysql.com/products/workbench/), the official GUI for your MySQL database.
+4. Run MySQL Workbench and you should see your MySQL database running as localhost. Select your database and create a new schema by clicking one of the icons on the top toolbar. Name it whatever you want, but make note of it for later.
+5. Navigate to the Session tab in the lower left corner. Take note of your Host and Port. The default should be localhost and 3306.
 ### Setting up IntelliJ IDEA
-1. Install Plugin: Scala
-2. File -> Import
-3. Select the femr folder, click next
+1. Open IntelliJ and close any active projects.
+2. A project selector window will pop up, click Configure and then Plugins.
+3. Search for Scala plugin and install. 
+2. Back on the project selector window, click Import Project.
+3. Navigate to where you cloned fEMR, and click Open.
 4. Select 'Import project from external model'
 5. Select 'SBT'
 6. Click Next
-7. Select 'Use auto-import'
-8. Ensure the Project SDK is java version 1.8, click finish
-9. If asked to select modules/data, select fEMR(root module) and fEMR-build.
-10. Create a file named application.dev.conf in the conf folder, copy and paste the information from application.example.conf in it. Change the information to match your database, username, and password.
-11. Create a database in mySQL with the same name as the database in the connection string inside of application.dev.conf
+8. Ensure the Project SDK is java version 1.8, click Finish.
+10. Create a file named application.dev.conf in the conf folder, copy and paste the information from application.example.conf in it. Change the db.default fields to match your database address, username, and password that you noted before. Change the same fields in application.conf as well. 
+Example with database named femr, database located at localhost with port 3306, username and password both root: 
+db.default.url="jdbc:mysql://127.0.0.1:3306/femr?characterEncoding=UTF-8"
+db.default.username="root"
+db.default.password=“root"
 12. Under Run, select Edit configurations. Create a new Play 2.0 application and add the following environment variables using your absolute filepath to the file:
      [config.file // /absolute/location/to/conf/application.dev.conf]
      [user.dir // /absolute/location/to/femr]
