@@ -22,6 +22,7 @@
     ```bash
     git clone https://github.com/yourusername/femr.git
     ```
+4. See the wiki page 
 ### Setting up MySQL 
 1. After downloading MySQL, run the installer to install MySQL. 
 2. Proceed through the installer and make a note of the username and password you set. 
