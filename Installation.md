@@ -38,17 +38,23 @@
 5. Select 'SBT'
 6. Click Next
 8. Ensure the Project SDK is java version 1.8, click Finish.
-10. Create a file named application.dev.conf in the conf folder, copy and paste the information from application.example.conf in it. Change the db.default fields to match your database address, username, and password that you noted before. Change the same fields in application.conf as well. 
+10. Create a file named application.dev.conf in the conf folder, copy and paste the information from application.example.conf in it. Change the db.default fields to match your database address, username, and password that you noted before. Change the same fields in application.conf as well.
+
 Example with database named femr, database located at localhost with port 3306, username and password both root: 
+```bash
 db.default.url="jdbc:mysql://127.0.0.1:3306/femr?characterEncoding=UTF-8"
 db.default.username="root"
-db.default.password=“root"
-12. Under Run, select Edit configurations. Create a new Play 2.0 application and add the following environment variables using your absolute filepath to the file:
+db.default.password=“root”
+```
+11. Quit IntelliJ, navigate to where you cloned fEMR, and run the following command to clean and compile the project. It is normal to have a few errors. 
+```bash
+    sbt clean compile test
+```
+12. Open up the fEMR project in IntelliJ again. Under Run, select Edit configurations. Create a new sbt Task and name it whatever you want. Under the “Tasks” field, enter the word “run”. Then, under Environment variables, add the following environment variables using your absolute filepath to the file:
      [config.file // /absolute/location/to/conf/application.dev.conf]
      [user.dir // /absolute/location/to/femr]
-13. Run
-14. Contact info@teamfemr.org for an IntelliJ IDEA liscense key or with any issues configuring IntelliJ.
-
+13. Run the program from IntelliJ. Open a browser and navigate to localhost:9000. If everything was configured correctly, then you will be greeted with a login screen. Enter admin as the username and password, and you can then create new user credentials to login with.
+14. Contact info@teamfemr.org with any issues configuring IntelliJ.
 
 # General workflow information (Git, Pull Requests, branching, etc..):
 
